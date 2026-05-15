@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body, #root {
+    height: 100%;
+    background-color: #070f1b;
+    color: #e2e8f0;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0d1a2d; }
+  ::-webkit-scrollbar-thumb { background: #1a3050; border-radius: 2px; }
+}
+
+@layer components {
+  .typing-dot {
+    @apply inline-block w-2 h-2 rounded-full bg-n-green;
+    animation: bounceDot 1.2s infinite ease-in-out;
+  }
+  .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+  .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+  .msg-norte .bubble {
+    @apply bg-n-surface border border-n-border text-n-text rounded-2xl rounded-tl-sm px-4 py-3 text-sm leading-relaxed max-w-[85%];
+  }
+  .msg-aluno .bubble {
+    @apply bg-n-green/20 border border-n-green/30 text-n-text rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed max-w-[85%] ml-auto;
+  }
+
+  .opt-chip {
+    @apply px-4 py-2 rounded-full border border-n-border text-n-subtle text-sm font-medium
+           hover:border-n-cyan hover:text-n-cyan transition-all duration-150 cursor-pointer
+           active:scale-95;
+  }
+  .opt-chip.selected {
+    @apply border-n-cyan text-n-cyan bg-n-cyan/10;
+  }
+
+  .btn-primary {
+    @apply w-full py-3.5 rounded-xl font-semibold text-sm bg-n-green text-n-bg
+           hover:bg-emerald-400 active:scale-[0.98] transition-all duration-150;
+  }
+  .btn-ghost {
+    @apply px-4 py-2 rounded-lg border border-n-border text-n-subtle text-sm
+           hover:border-n-cyan/50 hover:text-n-cyan transition-all duration-150 cursor-pointer;
+  }
+
+  .card {
+    @apply bg-n-surface border border-n-border rounded-2xl p-4;
+  }
+}
